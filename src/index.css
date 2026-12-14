@@ -30,8 +30,10 @@
   --space-5: 40px;
   --font-regular: "Inter:Regular", Inter, Arial, sans-serif;
   --font-semibold: "Inter:Semi Bold", Inter, Arial, sans-serif;
-  --text-body: 16px;
-  --text-title: 24px;
+  /* fluid sizes: grow smoothly from phone to large monitor */
+  --text-body: clamp(16px, 0.85rem + 0.35vw, 20px);
+  --text-title: clamp(22px, 1.1rem + 1.1vw, 34px);
+  --content-width: 760px;
   --line-body: 1.4;
   --radius: 8px;
 }
@@ -82,24 +84,28 @@
 }
 
 .app-column {
+  display: flex;
   width: 100%;
-  max-width: 480px;
   min-height: 100dvh;
-  margin: 0 auto;
+  flex-direction: column;
 }
 
 .screen {
   display: flex;
+  flex: 1;
   min-height: calc(100dvh - 48px);
   flex-direction: column;
   justify-content: space-between;
   /* top padding shrinks on short screens so buttons never get cut off */
-  padding: clamp(24px, 9dvh, 79px) clamp(16px, 7vw, 28px) clamp(16px, 4dvh, 30px);
+  padding: clamp(24px, 9dvh, 96px) clamp(16px, 6vw, 96px) clamp(16px, 4dvh, 40px);
   gap: var(--space-4);
 }
 
-.screen__content {
+.screen__content,
+.screen__actions {
   width: 100%;
+  max-width: var(--content-width);
+  margin-inline: auto;
 }
 
 .screen-title:focus:not(:focus-visible) {
@@ -109,7 +115,7 @@
 .screen-title {
   display: flex;
   width: 100%;
-  min-height: 47px;
+  min-height: clamp(47px, 2.6rem + 1vw, 72px);
   align-items: center;
   justify-content: center;
   border: 1px solid var(--color-border);
@@ -173,17 +179,18 @@
 }
 
 .screen__actions--split .button {
-  width: min(149px, 45%);
+  width: clamp(120px, 40%, 280px);
 }
 
 .screen__actions--narrow .button {
-  width: min(209px, 100%);
+  width: clamp(209px, 40%, 340px);
+  max-width: 100%;
 }
 
 .button {
   position: relative;
   display: inline-flex;
-  min-height: 41px;
+  min-height: clamp(41px, 2.2rem + 0.6vw, 52px);
   align-items: center;
   justify-content: center;
   gap: var(--space-1);
@@ -246,7 +253,7 @@
 
 .saved-message {
   margin-top: 30px;
-  font-size: 20px;
+  font-size: clamp(20px, 1.1rem + 0.5vw, 26px);
   line-height: 1.2;
   text-align: center;
 }
@@ -334,39 +341,5 @@
 
   .consent-row {
     font-size: 15px;
-  }
-}
-
-/* tablet and desktop: phone-like column centered on the page */
-@media (min-width: 600px) {
-  .app-column {
-    border-inline: 1px solid #e3e3e3;
-  }
-
-  .screen {
-    padding-inline: 42px;
-  }
-}
-
-/* large desktop with enough height: show the app as a centered card */
-@media (min-width: 1024px) and (min-height: 760px) {
-  .app-shell {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: var(--space-4);
-    background: #f3f3f3;
-  }
-
-  .app-column {
-    min-height: auto;
-    border: 1px solid #e3e3e3;
-    border-radius: 16px;
-    overflow: hidden;
-    background: var(--color-background);
-  }
-
-  .screen {
-    min-height: min(804px, calc(100dvh - 2 * var(--space-4) - 50px));
   }
 }
