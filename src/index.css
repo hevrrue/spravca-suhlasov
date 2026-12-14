@@ -1,0 +1,335 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Inter:Regular";
+  src: url("/fonts/Inter-Regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Inter:Semi Bold";
+  src: url("/fonts/Inter-Semi_Bold.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 600;
+}
+
+:root {
+  --color-background: #ffffff;
+  --color-text: #1e1e1e;
+  --color-border: #000000;
+  --color-primary: #2c2c2c;
+  --color-primary-text: #f5f5f5;
+  --color-secondary: #e3e3e3;
+  --color-secondary-border: #767676;
+  --color-progress: #4a4458;
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 40px;
+  --font-regular: "Inter:Regular", Inter, Arial, sans-serif;
+  --font-semibold: "Inter:Semi Bold", Inter, Arial, sans-serif;
+  --text-body: 16px;
+  --text-title: 24px;
+  --line-body: 1.4;
+  --radius: 8px;
+}
+
+@layer base {
+  html {
+    min-width: 320px;
+    background: var(--color-background);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    min-height: 100dvh;
+    color: var(--color-text);
+    background: var(--color-background);
+    font-family: var(--font-regular);
+    font-size: var(--text-body);
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: wait;
+  }
+
+  :where(a, button, input, select, textarea, summary, [role="button"]):focus-visible {
+    outline: 3px solid #005fcc;
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.app-shell {
+  min-height: 100dvh;
+  background: var(--color-background);
+}
+
+.app-column {
+  width: 100%;
+  max-width: 480px;
+  min-height: 100dvh;
+  margin: 0 auto;
+}
+
+.screen {
+  display: flex;
+  min-height: calc(100dvh - 48px);
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 79px 28px 30px;
+}
+
+.screen__content {
+  width: 100%;
+}
+
+.screen-title {
+  display: flex;
+  width: 100%;
+  min-height: 47px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-border);
+  color: #000;
+  font-family: var(--font-semibold);
+  font-size: var(--text-title);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.48px;
+  text-align: center;
+}
+
+.info-stack {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: 31px;
+  padding-inline: 7px;
+}
+
+.info-stack--detail {
+  gap: 26px;
+  margin-top: 51px;
+  padding-inline: 0;
+}
+
+.info-stack--confirm {
+  gap: 28px;
+  margin-top: var(--space-5);
+  padding-inline: 0;
+}
+
+.info-box {
+  display: flex;
+  min-height: 37px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-border);
+  padding: 5px 9px;
+  font-size: var(--text-body);
+  line-height: var(--line-body);
+}
+
+.info-box ul {
+  width: 100%;
+  padding-left: 24px;
+  list-style: disc;
+}
+
+.screen__actions {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+}
+
+.screen__actions--split {
+  flex-direction: row;
+  justify-content: space-between;
+  gap: var(--space-5);
+}
+
+.screen__actions--split .button {
+  width: min(149px, 45%);
+}
+
+.screen__actions--narrow .button {
+  width: 209px;
+}
+
+.button {
+  position: relative;
+  display: inline-flex;
+  min-height: 41px;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  overflow: hidden;
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius);
+  padding: 11px 12px;
+  background: var(--color-primary);
+  color: var(--color-primary-text);
+  font-family: var(--font-regular);
+  font-size: var(--text-body);
+  line-height: 1;
+  transition: background-color 120ms ease, transform 120ms ease;
+}
+
+.button:hover:not(:disabled) {
+  background: #111111;
+}
+
+.button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.button--secondary {
+  border-color: var(--color-secondary-border);
+  background: var(--color-secondary);
+  color: var(--color-text);
+}
+
+.button--secondary:hover:not(:disabled) {
+  background: #d3d3d3;
+}
+
+.button--fit {
+  width: auto;
+}
+
+.button--wide {
+  width: 100%;
+  min-height: 53px;
+}
+
+.button__spinner {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 999px;
+  animation: spin 700ms linear infinite;
+}
+
+.action-separator {
+  width: 100%;
+  height: 4px;
+  margin-block: -10px -9px;
+  border-radius: 2px;
+  background: var(--color-progress);
+}
+
+.saved-message {
+  margin-top: 30px;
+  font-size: 20px;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.consent-list {
+  display: grid;
+  gap: 28px;
+  margin-top: 23px;
+  padding-inline: 13px;
+}
+
+.consent-row {
+  display: flex;
+  width: 100%;
+  min-height: 33px;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid var(--color-border);
+  padding: 4px 38px 4px 36px;
+  background: #fff;
+  color: #000;
+  font-size: var(--text-body);
+  line-height: var(--line-body);
+  text-align: left;
+}
+
+.consent-row:hover {
+  background: #f2f2f2;
+}
+
+.detail-status {
+  margin-top: 12px;
+  font-family: var(--font-semibold);
+  font-size: var(--text-title);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.48px;
+  text-align: center;
+}
+
+.simulation-footer {
+  min-height: 48px;
+  border-top: 1px solid #d0d0d0;
+  padding: 12px 28px;
+  background: #f7f7f7;
+  font-size: 13px;
+}
+
+.simulation-footer label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  cursor: pointer;
+}
+
+.simulation-footer input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--color-primary);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-height: 720px) {
+  .screen {
+    min-height: 670px;
+  }
+}
+
+@media (min-width: 600px) {
+  .app-column {
+    border-inline: 1px solid #e3e3e3;
+  }
+
+  .screen {
+    padding-inline: 42px;
+  }
+}

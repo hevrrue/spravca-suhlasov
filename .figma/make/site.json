@@ -1,0 +1,10 @@
+{
+  "description": "Spravujte súhlasy s polohou, reklamou a analytikou, kontrolujte ich účel a jednoducho ich odvolajte alebo obnovte.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
