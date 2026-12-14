@@ -11,7 +11,7 @@ Prototyp je vytvorený v Reacte (HTML, CSS, TypeScript, Vite). Používa simulov
 Požiadavky: [Node.js](https://nodejs.org/) vo verzii LTS (obsahuje aj `npm`).
 
 ```bash
-git clone https://github.com/<pouzivatel>/spravca-suhlasov.git
+git clone https://github.com/hevrrue/spravca-suhlasov.git
 cd spravca-suhlasov
 npm install
 npm run dev
@@ -64,14 +64,7 @@ Navrhovať obrazovky iba ako pevné mobilné rámce. V prehliadači sa na nižš
 
 ## Deklarácia použitia generatívnej AI
 
-<!-- DOPLNIŤ/UPRAVIŤ podľa pravidiel predmetu. -->
-
-| Nástroj | Na čo bol použitý |
-|---|---|
-| Figma Make | Vygenerovanie základnej štruktúry React aplikácie, komponentov a obrazoviek z prototypu vo Figme (prvý commit). |
-| Claude (Anthropic) | Úpravy zdrojového kódu (responzivita, prístupnosť, oprava tlačidla „Odmietnuť“), pomoc so zápisom commitov a návrh textu tohto README. |
-
-Výstupy generatívnej AI som skontrolovala, otestovala v prehliadači a upravila. Návrh, scenáre a dizajn prototypu sú moje vlastné.
+<!-- DOPLNIŤ podľa pravidiel predmetu. -->
 
 ## Nepovinné podklady
 
