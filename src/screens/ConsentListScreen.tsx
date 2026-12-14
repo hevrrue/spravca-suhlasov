@@ -19,7 +19,7 @@ export default function ConsentListScreen({
     <main className="screen">
       <div className="screen__content">
         <ScreenTitle>Moje súhlasy</ScreenTitle>
-        <div className="consent-list">
+        <ul className="consent-list" aria-label="Zoznam súhlasov">
           {consents.map((consent) => (
             <ConsentRow
               key={consent.id}
@@ -28,7 +28,7 @@ export default function ConsentListScreen({
               onClick={() => onSelect(consent.id)}
             />
           ))}
-        </div>
+        </ul>
       </div>
       <div className="screen__actions">
         <Button

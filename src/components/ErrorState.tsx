@@ -12,10 +12,10 @@ export default function ErrorState({
   onRetry: () => void;
 }) {
   return (
-    <main className="screen" aria-live="assertive">
+    <main className="screen">
       <div className="screen__content">
         <ScreenTitle>Nepodarilo sa odvolať</ScreenTitle>
-        <div className="info-stack info-stack--confirm">
+        <div className="info-stack info-stack--confirm" role="alert">
           <InfoBox>Chyba pripojenia. Súhlas zatiaľ platí.</InfoBox>
         </div>
       </div>

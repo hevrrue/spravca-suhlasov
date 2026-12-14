@@ -102,6 +102,10 @@
   width: 100%;
 }
 
+.screen-title:focus:not(:focus-visible) {
+  outline: none;
+}
+
 .screen-title {
   display: flex;
   width: 100%;
@@ -249,6 +253,7 @@
 
 .consent-list {
   display: grid;
+  list-style: none;
   gap: 28px;
   margin-top: 23px;
   padding-inline: clamp(0px, 3vw, 13px);
