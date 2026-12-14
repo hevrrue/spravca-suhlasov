@@ -229,6 +229,24 @@
   width: auto;
 }
 
+/* "Odvolať všetky" / "Súhlasiť so všetkými": one centered button,
+   or both on one row (left and right) when both actions make sense */
+.bulk-actions {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+.bulk-actions--both {
+  justify-content: space-between;
+}
+
+.bulk-actions--both .button {
+  width: clamp(130px, 45%, 300px);
+  line-height: 1.2;
+}
+
 .button--wide {
   width: 100%;
   min-height: 53px;

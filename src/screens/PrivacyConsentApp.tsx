@@ -39,7 +39,6 @@ export default function PrivacyConsentApp() {
     setSimulateError,
   } = useConsents();
   const selected = consents.find(({ id }) => id === selectedId)!;
-  const allRevoked = Object.values(statuses).every((enabled) => !enabled);
   const isAgreement = pendingAction === "agree" || pendingAction === "agreeAll";
 
   const openDetail = (id: ConsentId) => {
@@ -94,9 +93,12 @@ export default function PrivacyConsentApp() {
     content = (
       <ConsentListScreen
         onSelect={openDetail}
-        allRevoked={allRevoked}
-        onChangeAll={() => {
-          setPendingAction(allRevoked ? "agreeAll" : "revokeAll");
+        onRevokeAll={() => {
+          setPendingAction("revokeAll");
+          setScreen("confirm");
+        }}
+        onAgreeAll={() => {
+          setPendingAction("agreeAll");
           setScreen("confirm");
         }}
         onBack={() => setScreen("saved")}

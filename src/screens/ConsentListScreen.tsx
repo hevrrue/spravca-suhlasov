@@ -6,16 +6,20 @@ import { ConsentId, consents } from "../data/consents";
 
 export default function ConsentListScreen({
   onSelect,
-  allRevoked,
-  onChangeAll,
+  onRevokeAll,
+  onAgreeAll,
   onBack,
 }: {
   onSelect: (id: ConsentId) => void;
-  allRevoked: boolean;
-  onChangeAll: () => void;
+  onRevokeAll: () => void;
+  onAgreeAll: () => void;
   onBack: () => void;
 }) {
   const { statuses } = useConsents();
+  const values = Object.values(statuses);
+  // offer only the bulk actions that would change something
+  const canRevokeAll = values.some((enabled) => enabled);
+  const canAgreeAll = values.some((enabled) => !enabled);
 
   return (
     <main className="screen">
@@ -33,13 +37,20 @@ export default function ConsentListScreen({
         </ul>
       </div>
       <div className="screen__actions">
-        <Button
-          variant="secondary"
-          className="button--fit"
-          onClick={onChangeAll}
+        <div
+          className={`bulk-actions${canRevokeAll && canAgreeAll ? " bulk-actions--both" : ""}`}
         >
-          {allRevoked ? "Súhlasiť so všetkými" : "Odvolať všetky súhlasy"}
-        </Button>
+          {canRevokeAll && (
+            <Button variant="secondary" onClick={onRevokeAll}>
+              Odvolať všetky súhlasy
+            </Button>
+          )}
+          {canAgreeAll && (
+            <Button variant="secondary" onClick={onAgreeAll}>
+              Súhlasiť so všetkými
+            </Button>
+          )}
+        </div>
         <Button className="button--wide" onClick={onBack}>
           Späť
         </Button>
