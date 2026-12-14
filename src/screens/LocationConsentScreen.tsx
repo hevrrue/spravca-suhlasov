@@ -5,7 +5,7 @@ import ScreenTitle from "../components/ScreenTitle";
 export default function LocationConsentScreen({
   onComplete,
 }: {
-  onComplete: () => void;
+  onComplete: (agreed: boolean) => void;
 }) {
   return (
     <main className="screen">
@@ -21,8 +21,8 @@ export default function LocationConsentScreen({
         </div>
       </div>
       <div className="screen__actions screen__actions--split">
-        <Button onClick={onComplete}>Odmietnuť</Button>
-        <Button onClick={onComplete}>Súhlasím</Button>
+        <Button onClick={() => onComplete(false)}>Odmietnuť</Button>
+        <Button onClick={() => onComplete(true)}>Súhlasím</Button>
       </div>
     </main>
   );

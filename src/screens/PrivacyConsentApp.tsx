@@ -74,7 +74,14 @@ export default function PrivacyConsentApp() {
 
   let content;
   if (screen === "intro") {
-    content = <LocationConsentScreen onComplete={() => setScreen("saved")} />;
+    content = (
+      <LocationConsentScreen
+        onComplete={(agreed) => {
+          setConsent("location", agreed);
+          setScreen("saved");
+        }}
+      />
+    );
   } else if (screen === "saved") {
     content = <ConsentSavedScreen onConsents={() => setScreen("list")} />;
   } else if (screen === "list") {
