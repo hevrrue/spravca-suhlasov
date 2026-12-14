@@ -6,11 +6,13 @@ import { ConsentId, consents } from "../data/consents";
 
 export default function ConsentListScreen({
   onSelect,
-  onRevokeAll,
+  allRevoked,
+  onChangeAll,
   onBack,
 }: {
   onSelect: (id: ConsentId) => void;
-  onRevokeAll: () => void;
+  allRevoked: boolean;
+  onChangeAll: () => void;
   onBack: () => void;
 }) {
   const { statuses } = useConsents();
@@ -34,9 +36,9 @@ export default function ConsentListScreen({
         <Button
           variant="secondary"
           className="button--fit"
-          onClick={onRevokeAll}
+          onClick={onChangeAll}
         >
-          Odvolať všetky súhlasy
+          {allRevoked ? "Súhlasiť so všetkými" : "Odvolať všetky súhlasy"}
         </Button>
         <Button className="button--wide" onClick={onBack}>
           Späť

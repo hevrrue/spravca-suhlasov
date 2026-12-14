@@ -9,7 +9,7 @@ import ConsentSavedScreen from "./ConsentSavedScreen";
 import LocationConsentScreen from "./LocationConsentScreen";
 
 type Screen = "intro" | "saved" | "list" | "detail" | "confirm" | "error";
-type PendingAction = "revoke" | "agree" | "revokeAll";
+type PendingAction = "revoke" | "agree" | "revokeAll" | "agreeAll";
 
 const revokeTitles: Record<ConsentId, string> = {
   location: "Naozaj odvolať s polohou?",
@@ -34,10 +34,13 @@ export default function PrivacyConsentApp() {
     statuses,
     setConsent,
     revokeAll,
+    agreeAll,
     simulateError,
     setSimulateError,
   } = useConsents();
   const selected = consents.find(({ id }) => id === selectedId)!;
+  const allRevoked = Object.values(statuses).every((enabled) => !enabled);
+  const isAgreement = pendingAction === "agree" || pendingAction === "agreeAll";
 
   const openDetail = (id: ConsentId) => {
     setSelectedId(id);
@@ -53,7 +56,7 @@ export default function PrivacyConsentApp() {
     setLoading(true);
     window.setTimeout(() => {
       setLoading(false);
-      if (simulateError && pendingAction !== "agree") {
+      if (simulateError && !isAgreement) {
         setScreen("error");
         return;
       }
@@ -61,6 +64,9 @@ export default function PrivacyConsentApp() {
       if (pendingAction === "revokeAll") {
         revokeAll();
         setAnnouncement("Všetky súhlasy boli odvolané.");
+      } else if (pendingAction === "agreeAll") {
+        agreeAll();
+        setAnnouncement("Všetky súhlasy boli zapnuté.");
       } else {
         const enabled = pendingAction === "agree";
         setConsent(selectedId, enabled);
@@ -88,8 +94,9 @@ export default function PrivacyConsentApp() {
     content = (
       <ConsentListScreen
         onSelect={openDetail}
-        onRevokeAll={() => {
-          setPendingAction("revokeAll");
+        allRevoked={allRevoked}
+        onChangeAll={() => {
+          setPendingAction(allRevoked ? "agreeAll" : "revokeAll");
           setScreen("confirm");
         }}
         onBack={() => setScreen("saved")}
@@ -112,29 +119,34 @@ export default function PrivacyConsentApp() {
       />
     );
   } else {
-    const agreeing = pendingAction === "agree";
+    const bulk = pendingAction === "revokeAll" || pendingAction === "agreeAll";
     content = (
       <ConfirmScreen
         title={
           pendingAction === "revokeAll"
             ? "Naozaj odvolať všetko?"
-            : agreeing
-              ? agreementTitles[selectedId]
-              : revokeTitles[selectedId]
+            : pendingAction === "agreeAll"
+              ? "Naozaj súhlasiť so všetkým?"
+              : pendingAction === "agree"
+                ? agreementTitles[selectedId]
+                : revokeTitles[selectedId]
         }
         body={
-          agreeing
-            ? [selected.agreementExplanation]
-            : [
-                "Vymaže sa: tvoja uložená poloha.",
-                "Zostane: ostatné súhlasy a tvoj účet.",
+          pendingAction === "agreeAll"
+            ? [
+                "Zapnú sa: poloha, reklama aj analytika.",
+                "Súhlasy môžeš kedykoľvek zmeniť v časti Moje súhlasy.",
               ]
+            : pendingAction === "agree"
+              ? [selected.agreementExplanation]
+              : [
+                  "Vymaže sa: tvoja uložená poloha.",
+                  "Zostane: ostatné súhlasy a tvoj účet.",
+                ]
         }
-        confirmLabel={agreeing ? "Súhlasiť" : "Odvolať súhlas"}
+        confirmLabel={isAgreement ? "Súhlasiť" : "Odvolať súhlas"}
         loading={loading}
-        onCancel={() =>
-          setScreen(pendingAction === "revokeAll" ? "list" : "detail")
-        }
+        onCancel={() => setScreen(bulk ? "list" : "detail")}
         onConfirm={performAction}
       />
     );

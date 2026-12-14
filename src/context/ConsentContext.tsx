@@ -9,6 +9,7 @@ type ConsentContextValue = {
   setSimulateError: (value: boolean) => void;
   setConsent: (id: ConsentId, enabled: boolean) => void;
   revokeAll: () => void;
+  agreeAll: () => void;
 };
 
 const initialStatuses = Object.fromEntries(
@@ -33,6 +34,12 @@ export function ConsentProvider({ children }: { children: ReactNode }) {
           location: false,
           advertising: false,
           analytics: false,
+        }),
+      agreeAll: () =>
+        setStatuses({
+          location: true,
+          advertising: true,
+          analytics: true,
         }),
     }),
     [simulateError, statuses],

@@ -108,7 +108,8 @@
   margin-inline: auto;
 }
 
-.screen-title:focus:not(:focus-visible) {
+.screen-title:focus {
+  /* the title receives focus only programmatically (screen change), it is not a control */
   outline: none;
 }
 
