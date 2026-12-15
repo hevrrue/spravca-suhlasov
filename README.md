@@ -33,7 +33,7 @@ Produkčný build: `npm run build` (výstup v priečinku `dist/`).
 
 ## Videoprezentácia
 
-[Videoprezentácia na YouTube](https://youtu.be/DOPLNIT) (do 3 minút) – hlavný scenár, problémový scenár a responzivita.
+[Videoprezentácia na YouTube](https://www.youtube.com/watch?v=UPKLXbiufQQ) (do 3 minút) – hlavný scenár, problémový scenár a responzivita.
 
 ## Reflexia
 
