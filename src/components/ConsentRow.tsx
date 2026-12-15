@@ -1,3 +1,5 @@
+import { useLanguage } from "../i18n/LanguageContext";
+
 type ConsentRowProps = {
   name: string;
   enabled: boolean;
@@ -9,14 +11,15 @@ export default function ConsentRow({
   enabled,
   onClick,
 }: ConsentRowProps) {
-  const status = enabled ? "Zapnuté" : "Odvolané";
+  const { t } = useLanguage();
+  const status = enabled ? t.status.on : t.status.off;
 
   return (
     <li>
       <button
         className="consent-row"
         onClick={onClick}
-        aria-label={`${name}: ${status}. Otvoriť detail súhlasu`}
+        aria-label={t.list.rowLabel(name, status)}
       >
         <span>{name}</span>
         <span>

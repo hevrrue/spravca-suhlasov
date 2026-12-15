@@ -1,3 +1,4 @@
+import { useLanguage } from "../i18n/LanguageContext";
 import Button from "./Button";
 import InfoBox from "./InfoBox";
 import ScreenTitle from "./ScreenTitle";
@@ -19,6 +20,8 @@ export default function ConfirmScreen({
   onCancel,
   onConfirm,
 }: ConfirmScreenProps) {
+  const { t } = useLanguage();
+
   return (
     <main className="screen">
       <div className="screen__content">
@@ -31,7 +34,7 @@ export default function ConfirmScreen({
       </div>
       <div className="screen__actions screen__actions--narrow">
         <Button variant="secondary" onClick={onCancel} disabled={loading}>
-          Zrušiť
+          {t.confirm.cancel}
         </Button>
         <div className="action-separator" aria-hidden="true" />
         <Button onClick={onConfirm} loading={loading}>

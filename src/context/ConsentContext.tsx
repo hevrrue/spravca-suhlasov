@@ -1,5 +1,5 @@
 import { createContext, ReactNode, useContext, useMemo, useState } from "react";
-import { ConsentId, consents } from "../data/consents";
+import { ConsentId, consentIds } from "../data/consents";
 
 type ConsentStatus = Record<ConsentId, boolean>;
 
@@ -13,7 +13,7 @@ type ConsentContextValue = {
 };
 
 const initialStatuses = Object.fromEntries(
-  consents.map(({ id }) => [id, true]),
+  consentIds.map((id) => [id, true]),
 ) as ConsentStatus;
 
 const ConsentContext = createContext<ConsentContextValue | null>(null);

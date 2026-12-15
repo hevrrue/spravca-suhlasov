@@ -2,7 +2,8 @@ import Button from "../components/Button";
 import ConsentRow from "../components/ConsentRow";
 import ScreenTitle from "../components/ScreenTitle";
 import { useConsents } from "../context/ConsentContext";
-import { ConsentId, consents } from "../data/consents";
+import { ConsentId, consentIds } from "../data/consents";
+import { useLanguage } from "../i18n/LanguageContext";
 
 export default function ConsentListScreen({
   onSelect,
@@ -16,6 +17,7 @@ export default function ConsentListScreen({
   onBack: () => void;
 }) {
   const { statuses } = useConsents();
+  const { t } = useLanguage();
   const values = Object.values(statuses);
   // offer only the bulk actions that would change something
   const canRevokeAll = values.some((enabled) => enabled);
@@ -24,14 +26,14 @@ export default function ConsentListScreen({
   return (
     <main className="screen">
       <div className="screen__content">
-        <ScreenTitle>Moje súhlasy</ScreenTitle>
-        <ul className="consent-list" aria-label="Zoznam súhlasov">
-          {consents.map((consent) => (
+        <ScreenTitle>{t.list.title}</ScreenTitle>
+        <ul className="consent-list" aria-label={t.list.listLabel}>
+          {consentIds.map((id) => (
             <ConsentRow
-              key={consent.id}
-              name={consent.name}
-              enabled={statuses[consent.id]}
-              onClick={() => onSelect(consent.id)}
+              key={id}
+              name={t.consents[id].name}
+              enabled={statuses[id]}
+              onClick={() => onSelect(id)}
             />
           ))}
         </ul>
@@ -42,17 +44,17 @@ export default function ConsentListScreen({
         >
           {canRevokeAll && (
             <Button variant="secondary" onClick={onRevokeAll}>
-              Odvolať všetky súhlasy
+              {t.list.revokeAll}
             </Button>
           )}
           {canAgreeAll && (
             <Button variant="secondary" onClick={onAgreeAll}>
-              Súhlasiť so všetkými
+              {t.list.agreeAll}
             </Button>
           )}
         </div>
         <Button className="button--wide" onClick={onBack}>
-          Späť
+          {t.list.back}
         </Button>
       </div>
     </main>

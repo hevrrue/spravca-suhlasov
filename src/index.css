@@ -315,6 +315,46 @@
   text-align: center;
 }
 
+/* SK / EN language switch in the top right corner */
+.app-column {
+  position: relative;
+}
+
+.language-switch {
+  position: absolute;
+  top: var(--space-1);
+  right: clamp(8px, 2vw, 24px);
+  z-index: 1;
+  display: flex;
+  overflow: hidden;
+  border: 1px solid var(--color-secondary-border);
+  border-radius: var(--radius);
+}
+
+.language-switch__option {
+  min-width: 44px;
+  min-height: 32px;
+  padding: 0 var(--space-1);
+  border: 0;
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-semibold);
+  font-size: 14px;
+}
+
+.language-switch__option + .language-switch__option {
+  border-left: 1px solid var(--color-secondary-border);
+}
+
+.language-switch__option[aria-pressed="true"] {
+  background: var(--color-primary);
+  color: var(--color-primary-text);
+}
+
+.language-switch__option:focus-visible {
+  outline-offset: -4px;
+}
+
 .simulation-footer {
   min-height: 48px;
   border-top: 1px solid #d0d0d0;

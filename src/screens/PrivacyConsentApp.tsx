@@ -2,7 +2,9 @@ import { useState } from "react";
 import ConfirmScreen from "../components/ConfirmScreen";
 import ErrorState from "../components/ErrorState";
 import { useConsents } from "../context/ConsentContext";
-import { ConsentId, consents } from "../data/consents";
+import LanguageSwitch from "../components/LanguageSwitch";
+import { ConsentId } from "../data/consents";
+import { useLanguage } from "../i18n/LanguageContext";
 import ConsentDetailScreen from "./ConsentDetailScreen";
 import ConsentListScreen from "./ConsentListScreen";
 import ConsentSavedScreen from "./ConsentSavedScreen";
@@ -10,18 +12,6 @@ import LocationConsentScreen from "./LocationConsentScreen";
 
 type Screen = "intro" | "saved" | "list" | "detail" | "confirm" | "error";
 type PendingAction = "revoke" | "agree" | "revokeAll" | "agreeAll";
-
-const revokeTitles: Record<ConsentId, string> = {
-  location: "Naozaj odvolať s polohou?",
-  advertising: "Odvolať súhlas s reklamou?",
-  analytics: "Odvolať súhlas s analytikou?",
-};
-
-const agreementTitles: Record<ConsentId, string> = {
-  location: "Naozaj súhlasiť s polohou?",
-  advertising: "Naozaj súhlasiť s reklamou?",
-  analytics: "Naozaj súhlasiť s analytikou?",
-};
 
 export default function PrivacyConsentApp() {
   const [screen, setScreen] = useState<Screen>("intro");
@@ -38,7 +28,8 @@ export default function PrivacyConsentApp() {
     simulateError,
     setSimulateError,
   } = useConsents();
-  const selected = consents.find(({ id }) => id === selectedId)!;
+  const { t } = useLanguage();
+  const selected = t.consents[selectedId];
   const isAgreement = pendingAction === "agree" || pendingAction === "agreeAll";
 
   const openDetail = (id: ConsentId) => {
@@ -62,15 +53,18 @@ export default function PrivacyConsentApp() {
 
       if (pendingAction === "revokeAll") {
         revokeAll();
-        setAnnouncement("Všetky súhlasy boli odvolané.");
+        setAnnouncement(t.announcements.allRevoked);
       } else if (pendingAction === "agreeAll") {
         agreeAll();
-        setAnnouncement("Všetky súhlasy boli zapnuté.");
+        setAnnouncement(t.announcements.allOn);
       } else {
         const enabled = pendingAction === "agree";
         setConsent(selectedId, enabled);
         setAnnouncement(
-          `${selected.name}: ${enabled ? "Zapnuté" : "Odvolané"}.`,
+          t.announcements.single(
+            selected.name,
+            enabled ? t.status.on : t.status.off,
+          ),
         );
       }
       setScreen("list");
@@ -107,7 +101,7 @@ export default function PrivacyConsentApp() {
   } else if (screen === "detail") {
     content = (
       <ConsentDetailScreen
-        consent={selected}
+        consentId={selectedId}
         onConsents={() => setScreen("list")}
         onChange={openChangeConfirmation}
       />
@@ -126,27 +120,21 @@ export default function PrivacyConsentApp() {
       <ConfirmScreen
         title={
           pendingAction === "revokeAll"
-            ? "Naozaj odvolať všetko?"
+            ? t.confirm.revokeAllTitle
             : pendingAction === "agreeAll"
-              ? "Naozaj súhlasiť so všetkým?"
+              ? t.confirm.agreeAllTitle
               : pendingAction === "agree"
-                ? agreementTitles[selectedId]
-                : revokeTitles[selectedId]
+                ? t.confirm.agreementTitles[selectedId]
+                : t.confirm.revokeTitles[selectedId]
         }
         body={
           pendingAction === "agreeAll"
-            ? [
-                "Zapnú sa: poloha, reklama aj analytika.",
-                "Súhlasy môžeš kedykoľvek zmeniť v časti Moje súhlasy.",
-              ]
+            ? t.confirm.agreeAllBody
             : pendingAction === "agree"
               ? [selected.agreementExplanation]
-              : [
-                  "Vymaže sa: tvoja uložená poloha.",
-                  "Zostane: ostatné súhlasy a tvoj účet.",
-                ]
+              : t.confirm.revokeBody
         }
-        confirmLabel={isAgreement ? "Súhlasiť" : "Odvolať súhlas"}
+        confirmLabel={isAgreement ? t.confirm.agree : t.confirm.revoke}
         loading={loading}
         onCancel={() => setScreen(bulk ? "list" : "detail")}
         onConfirm={performAction}
@@ -157,6 +145,7 @@ export default function PrivacyConsentApp() {
   return (
     <div className="app-shell">
       <div className="app-column">
+        <LanguageSwitch />
         {content}
         <footer className="simulation-footer">
           <label>
@@ -165,7 +154,7 @@ export default function PrivacyConsentApp() {
               checked={simulateError}
               onChange={(event) => setSimulateError(event.target.checked)}
             />
-            <span>Simulovať chybu pripojenia</span>
+            <span>{t.footer.simulateError}</span>
           </label>
         </footer>
         <p className="sr-only" aria-live="polite">
